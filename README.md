@@ -1,3 +1,5 @@
+**Cannonball Frog**: light the fuse of a circus cannon, and a frog in a helmet and a scarf flies a loop, lands on a big cushion and bows, and the cannon bows with it.
+
 # Fidget workshop
 
 A fidget is a 3D object in the fidget park of Do It For IMD (https://do-it-for-imd.swarmderby.workers.dev). It stands on the grass like the gong or the slot
@@ -124,3 +126,46 @@ Up to 24, made in the browser. None when nobody presses.
 - It looks good from the side too, because people walk past it.
 
 MIT, see `LICENSE`.
+
+## Cannonball Frog: preview, rebuild and checks
+
+**Install.** Nothing to install. There are no packages, so there is no `package.json` and no lockfile. You need Node for `check.mjs` and any static file server.
+
+**Preview.** `python3 -m http.server` in this folder shows the workshop page. `python3 -m http.server -d dist` shows the finished site.
+
+**Rebuild.** `dist/` is the static site, with relative URLs only, so it works in any subfolder. After a change of `widget.json`:
+
+```sh
+node check.mjs && cp widget.json viewer.js display.woff2 cover.webp LICENSE dist/
+```
+
+`dist/index.html` is the workshop page plus a title, a description, a favicon and share tags. It also keeps the label of the button on one line and gives
+the canvas a role. Edit it by hand. The `index.html` in the root stays as the park made it. `DESIGN.md` describes the colours, type, layout and moves.
+
+### What was checked
+
+In headless Chromium with software drawing:
+
+| Check | Result |
+|---|---|
+| `node check.mjs` | `ok`, 118 parts, 72 moves, about 63244 triangles, 2.56 m wide, 2.88 m tall, 1.72 m deep |
+| Pictures | Five rounds, before the press to the end, from the front, side and back, also with `busy=30` and `busy=40`. Fixed on the way: a grumpy face, wheels in front of the stars, a frog that left the picture, a cushion that sank before the landing, an axle through the barrel, a flat muzzle flash |
+| Moves | A script added up all moves of each part: `busy` ends where it began, `done` begins where `press` ended and ends at rest, and no part jumps |
+| Use of `dist/` from a subfolder | 320x640, 390x844, 844x390, 1440x900: no errors, no missing files, no sideways scroll, button in view. Click and Tab with Enter both start it, the button is off while it moves, comes back at the end, and works again |
+| Design probe (`taste.mjs`) | 16 of 16 on `dist/`, at 320, 390 and 1440 |
+| Typecheck | Not applicable: no TypeScript and no source code was added |
+
+### Review with the Better Interface guide
+
+| Domain | Looked at | Result |
+|---|---|---|
+| Accessibility | native button, focus ring, keyboard, names, reduced motion | Fixed: the canvas had a label and no role (`dist/index.html:30`) |
+| Layout | four window sizes, safe area, overflow | No finding |
+| Writing | name, button, signs, description | No finding: the button starts with a verb, and all texts are short |
+| Typography | sizes, line height, wrapping | Fixed: the label of the button broke into two lines at 390 (`dist/index.html:24`) |
+| Colors | computed contrast of the three text pairs | No finding: 5.34:1 or better |
+| UI | states of the button, motion | No finding that can be fixed here, see below |
+
+**Limits.** Nobody listened to the sounds: the browser started them without errors, and that is all that was checked. Speed on a real phone, Safari, Firefox, a screen reader
+and 200% zoom were not checked. The share picture has a relative address, because the final address is not known, and some services only show a picture
+with a full address. A browser may drop the keyboard focus while the button is off. That is in `viewer.js`, which has to stay as it is.
