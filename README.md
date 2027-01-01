@@ -150,8 +150,9 @@ In headless Chromium with software drawing:
 |---|---|
 | `node check.mjs` | `ok`, 118 parts, 72 moves, about 63244 triangles, 2.56 m wide, 2.88 m tall, 1.72 m deep |
 | Pictures | Five rounds, before the press to the end, from the front, side and back, also with `busy=30` and `busy=40`. Fixed on the way: a grumpy face, wheels in front of the stars, a frog that left the picture, a cushion that sank before the landing, an axle through the barrel, a flat muzzle flash |
+| Loop and barrel | Measured on the drawn meshes: all eight stars of the loop sit 4.7 to 9.3 mm in the tube. From 0.15 s after the press to the end, at 20 moments per second, no hand goes through the barrel. In the first 0.15 s the arms swing down past the rim |
 | Moves | A script added up all moves of each part: `busy` ends where it began, `done` begins where `press` ended and ends at rest, and no part jumps |
-| Use of `dist/` from a subfolder | 320x640, 390x844, 844x390, 1440x900: no errors, no missing files, no sideways scroll, button in view. Click and Tab with Enter both start it, the button is off while it moves, comes back at the end, and works again |
+| Use of `dist/` from a subfolder | 320x640, 390x844, 568x320, 667x375, 844x390, 1440x900: no errors, no missing files, no sideways scroll, button in view. Click and Tab with Enter both start it, the button is off while it moves, comes back at the end, and works again |
 | Design probe (`taste.mjs`) | 16 of 16 on `dist/`, at 320, 390 and 1440 |
 | Typecheck | Not applicable: no TypeScript and no source code was added |
 
@@ -159,8 +160,8 @@ In headless Chromium with software drawing:
 
 | Domain | Looked at | Result |
 |---|---|---|
-| Accessibility | native button, focus ring, keyboard, names, reduced motion | Fixed: the canvas had a label and no role (`dist/index.html:30`) |
-| Layout | four window sizes, safe area, overflow | No finding |
+| Accessibility | native button, focus ring, keyboard, names, reduced motion | Fixed: the canvas had a label and no role (`dist/index.html:31`) |
+| Layout | six window sizes, safe area, overflow | Fixed: on a phone on its side the button covered the name on the stage (`dist/index.html:25`). At 480x320 it still touches a corner of the stage, but no letters |
 | Writing | name, button, signs, description | No finding: the button starts with a verb, and all texts are short |
 | Typography | sizes, line height, wrapping | Fixed: the label of the button broke into two lines at 390 (`dist/index.html:24`) |
 | Colors | computed contrast of the three text pairs | No finding: 5.34:1 or better |
